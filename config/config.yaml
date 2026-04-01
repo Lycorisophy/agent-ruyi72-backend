@@ -1,0 +1,141 @@
+# ruyi72 Configuration
+# Generated: 2026-04-01
+
+app:
+  name: "ruyi72"
+  version: "1.0.0"
+  environment: "development"  # development, production
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  reload: true
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://localhost:3000"
+    - "ws://localhost:3000"
+
+ollama:
+  base_url: "http://localhost:11434"
+  model: "qwen3.5:35b-a3b-q8_0-nothink"
+  timeout: 120
+  temperature: 0.7
+  max_tokens: 4096
+  stream: true
+  options:
+    num_ctx: 8192
+    num_gpu: 1
+    repeat_penalty: 1.1
+    top_p: 0.9
+
+vector_store:
+  provider: "chroma"
+  persist_directory: "./data/chroma"
+  collection_name: "agent_memory"
+  embedding_model: "nomic-embed-text"
+
+memory:
+  session_ttl: 86400  # 24 hours in seconds
+  max_history: 100
+  vector_top_k: 10
+  context_window: 10  # Number of recent messages to include
+
+sandbox:
+  security_level: "medium"  # low, medium, high
+  enabled: true
+  timeout:
+    bash: 30
+    python: 60
+    node: 30
+  limits:
+    max_memory_mb: 512
+    max_cpu_percent: 50
+    max_output_kb: 1024
+    max_file_size_mb: 10
+  allowed_commands:
+    - git
+    - npm
+    - pip
+    - pip3
+    - python
+    - python3
+    - node
+    - npx
+    - cargo
+    - go
+    - make
+    - mkdir
+    - ls
+    - cat
+    - grep
+  forbidden_patterns:
+    - "^rm\\s+-rf\\s+/"
+    - "curl.*\\|.*sh"
+    - "wget.*\\|.*sh"
+    - "eval\\s+"
+    - ";\\s*rm\\s+"
+  filesystem:
+    allowed_paths:
+      - "${WORKSPACE}/*"
+      - "/tmp/ruyi72/*"
+      - "C:/project/*"
+      - "C:/Users/*/Documents/*"
+    readonly_paths:
+      - "C:/Windows/*"
+      - "C:/Program Files/*"
+      - "C:/Program Files (x86)/*"
+    temp_dir: "/tmp/ruyi72"
+
+agents:
+  default_mode: "general"  # plan, verify, explore, general, guide
+  max_iterations: 50
+  plan_approval_required: true
+  react:
+    max_cycles: 30
+    think_timeout: 60
+  verification:
+    auto_verify: true
+    verification_prompt: "请验证以下结果是否符合预期"
+
+tools:
+  enabled:
+    - Read
+    - Write
+    - Edit
+    - Delete
+    - Glob
+    - Grep
+    - Bash
+    - Python
+    - Node
+    - WebSearch
+    - WebFetch
+    - GitStatus
+    - GitDiff
+    - GitLog
+  disabled: []
+  timeout:
+    default: 30
+    web: 60
+    execution: 120
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s | %(level)-8s | %(name)s | %(message)s"
+  file: "./logs/ruyi72.log"
+  max_size_mb: 100
+  backup_count: 5
+  console: true
+  console_format: "<level>{time:YYYY-MM-DD HH:mm:ss}</level> | <level>{level}</level> | <level>{message}</level>"
+
+ui:
+  theme: "dark"  # dark, light
+  font_size: 14
+  font_family: "Cascadia Code, Consolas, monospace"
+  terminal_scrollback: 1000
+
+workspace:
+  default_path: "C:/project"
+  auto_detect: true
+  max_file_read_mb: 5
